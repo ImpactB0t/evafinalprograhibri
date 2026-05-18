@@ -1,0 +1,59 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      Crear Aviso
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <form [formGroup]="formulario">
+
+    <ion-item>
+
+      <ion-input
+        label="Título"
+        labelPlacement="floating"
+        formControlName="titulo">
+
+      </ion-input>
+
+    </ion-item>
+
+    <ion-item>
+
+      <ion-textarea
+        label="Descripción"
+        labelPlacement="floating"
+        formControlName="descripcion">
+
+      </ion-textarea>
+
+    </ion-item>
+
+    <ion-button
+      expand="block"
+      (click)="tomarFoto()">
+
+      Tomar Foto
+
+    </ion-button>
+
+    <ion-img
+      *ngIf="imagen"
+      [src]="imagen">
+
+    </ion-img>
+
+    <ion-button
+      expand="block"
+      (click)="guardar()">
+
+      Guardar
+
+    </ion-button>
+
+  </form>
+
+</ion-content>

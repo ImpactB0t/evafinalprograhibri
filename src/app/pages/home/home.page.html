@@ -1,0 +1,66 @@
+<ion-header>
+
+  <ion-toolbar>
+
+    <ion-title>
+      Mis Avisos
+    </ion-title>
+
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-button
+    expand="block"
+    routerLink="/crear-aviso">
+
+    Crear Aviso
+
+  </ion-button>
+
+  <ion-list>
+
+    <ion-item
+      *ngFor="let aviso of avisosService.avisos">
+
+      <div style="width:100%">
+
+        <ion-img
+          [src]="aviso.imagen">
+
+        </ion-img>
+
+        <ion-label>
+
+          <h2>
+            {{ aviso.titulo }}
+          </h2>
+
+          <p>
+            {{ aviso.descripcion }}
+          </p>
+
+          <p>
+            {{ aviso.fecha | date:'dd/MM/yyyy HH:mm' }}
+          </p>
+
+        </ion-label>
+
+        <ion-button
+          expand="block"
+          color="danger"
+          (click)="eliminar(aviso.id)">
+
+          Eliminar
+
+        </ion-button>
+
+      </div>
+
+    </ion-item>
+
+  </ion-list>
+
+</ion-content>
